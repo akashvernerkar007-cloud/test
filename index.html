@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hello Sky</title>
+<meta name="claude:search" content="A simple Hello Sky web page with a blue sky background, drifting clouds and three drawn sky pictures: morning, day and night. A basic HTML and CSS starter page.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--top:#3d8fe0;--bottom:#cfeaff;--ink:#0d2f55;--cloud:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--top:#0a1538;--bottom:#2d4a7c;--ink:#f2f7ff;--cloud:#8ca3c9}}
+:root[data-theme="dark"]{color-scheme:dark;--top:#0a1538;--bottom:#2d4a7c;--ink:#f2f7ff;--cloud:#8ca3c9}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:linear-gradient(var(--top),var(--bottom));color:var(--ink);font-family:Fredoka,system-ui,sans-serif;text-align:center;padding:48px 20px;overflow-x:hidden}
+h1{font-size:clamp(3rem,13vw,7rem);font-weight:600;line-height:1}
+p{font-size:1.2rem;margin-top:12px}
+.sky{height:150px;position:relative}
+.cloud{position:absolute;width:130px;height:40px;border-radius:40px;background:var(--cloud);animation:drift 40s linear infinite}
+.cloud::before{content:"";position:absolute;left:30px;bottom:14px;width:60px;height:60px;border-radius:50%;background:inherit}
+.cloud:nth-child(2){top:80px;scale:.7;animation-duration:60s;animation-delay:-25s}
+.cloud:nth-child(1){top:30px;animation-delay:-8s}
+@keyframes drift{from{left:-160px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none;left:10%}.cloud:nth-child(2){left:70%}}
+.gallery{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:900px;margin:auto}
+figure{flex:1 1 240px;max-width:340px}
+svg{width:100%;display:block;border-radius:20px;border:4px solid #fff}
+figcaption{margin-top:8px;font-size:1.1rem}
+</style>
+</head>
+<body>
+<h1>Hello Sky</h1>
+<p>Look up. The sky is always there to say hello.</p>
+<div class="sky" aria-hidden="true"><div class="cloud"></div><div class="cloud"></div></div>
+<main class="gallery">
+<figure>
+<svg viewBox="0 0 300 200" role="img" aria-label="Morning sky with a rising sun">
+<rect width="300" height="200" fill="#ffb59a"/><rect width="300" height="90" fill="#f794a4"/>
+<circle cx="150" cy="150" r="50" fill="#ffe27a"/><path d="M0 165Q80 125 160 165T300 155V200H0Z" fill="#6b4c7a"/>
+</svg>
+<figcaption>Morning sky</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 200" role="img" aria-label="Day sky with sun and clouds">
+<rect width="300" height="200" fill="#62b6f7"/><circle cx="240" cy="50" r="28" fill="#ffd83d"/>
+<g fill="#fff"><circle cx="70" cy="100" r="26"/><circle cx="105" cy="85" r="34"/><circle cx="140" cy="102" r="24"/><rect x="70" y="100" width="70" height="26"/><ellipse cx="220" cy="150" rx="45" ry="17"/></g>
+</svg>
+<figcaption>Day sky</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 200" role="img" aria-label="Night sky with moon and stars">
+<rect width="300" height="200" fill="#14214a"/><circle cx="220" cy="60" r="32" fill="#f6f1c9"/><circle cx="206" cy="50" r="28" fill="#14214a"/>
+<g fill="#fff"><circle cx="40" cy="40" r="3"/><circle cx="90" cy="90" r="2"/><circle cx="130" cy="35" r="2.5"/><circle cx="60" cy="140" r="2"/><circle cx="160" cy="120" r="3"/><circle cx="260" cy="130" r="2"/><circle cx="200" cy="165" r="2.5"/></g>
+</svg>
+<figcaption>Night sky</figcaption>
+</figure>
+</main>
+</body>
+</html>
